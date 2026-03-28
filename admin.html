@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Girma Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../overhaul.css">
+    <style>
+        /* Override global background for a clean admin workspace */
+        /* Admin specific layout adjustments */
+        .admin-sidebar-wrapper {
+            padding: 30px 15px 30px 30px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar {
+            height: calc(100vh - 60px);
+            padding-top: 20px;
+            overflow-y: auto;
+            border-radius: 24px !important;
+            border: 1px solid var(--card-border) !important;
+        }
+
+        .sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 15px 25px;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 12px;
+            margin: 0 10px 5px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: var(--primary);
+            background: rgba(0, 229, 255, 0.1);
+            transform: translateX(8px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+        .main-content {
+            padding: 40px 40px 40px 15px;
+            min-height: 100vh;
+        }
+
+        #login-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-login-card {
+            width: 450px;
+        }
+
+        .table-dark {
+            --bs-table-bg: transparent;
+            --bs-table-hover-bg: rgba(0, 229, 255, 0.08);
+        }
+
+        .table-dark th {
+            border-bottom: 2px solid rgba(0, 229, 255, 0.2) !important;
+            color: var(--primary) !important;
+            padding: 15px 20px !important;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.7rem;
+        }
+
+        .table-dark td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: middle;
+            transition: all 0.3s ease;
+            padding: 12px 20px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Premium Animated Background System -->
+    <!-- Universal Background Masterpiece (Ultimate Level 7+) -->
+    <div class="universe-background">
+        <div class="bg-nebula-deep"></div>
+        <div class="bg-stars-far"></div>
+        <div class="bg-nebula-mid"></div>
+        <div class="bg-stars-near"></div>
+        <div class="bg-data-streams"></div>
+        <div class="bg-geometric-grid"></div>
+        <div class="bg-holographic-mist"></div>
+        <div class="bg-mouse-glow" id="mouseGlow"></div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Admin Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold d-flex align-items-center gap-4" href="../index.html">
+                <div class="nav-avatar-wrapper">
+                    <img src="../profile.png" alt="Girma" class="navbar-avatar">
+                    <div class="avatar-ring"></div>
+                </div>
+                Girma <span class="text-primary">Admin</span>
+            </a>
+            <button class="btn btn-outline-danger btn-sm rounded-pill px-4 ms-auto" onclick="logout()">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </button>
+        </div>
+    </nav>
+    <div id="login-section">
+        <div class="glass-card-l7 admin-login-card reveal active p-5">
+            <div class="text-center mb-5">
+                <h6 class="text-primary uppercase tracking-widest mb-3">Secure Access</h6>
+                <h2 class="fw-bold fs-2 mt-0">Admin <span class="text-primary">Portal</span></h2>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-floating mb-4 position-relative">
+                    <input type="text" id="adminUsername" class="form-control form-glass px-4" placeholder="Username"
+                        required>
+                    <label for="adminUsername" class="text-muted small ms-2"><i
+                            class="fas fa-user text-primary me-2"></i>Username</label>
+                </div>
+                <div class="form-floating mb-5 position-relative">
+                    <input type="password" id="adminPassword" class="form-control form-glass px-4"
+                        placeholder="Password" required>
+                    <label for="adminPassword" class="text-muted small ms-2"><i
+                            class="fas fa-lock text-primary me-2"></i>Password</label>
+                </div>
+                <button type="submit"
+                    class="btn btn-primary btn-premium-l7 w-100 py-3 shadow-glow fs-6 fw-bold tracking-widest text-uppercase">
+                    <i class="fas fa-shield-alt me-2"></i>Authenticate System
+                </button>
+            </form>
+            <div id="loginError" class="mt-4 text-danger text-center small fw-bold"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" style="display: none;">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-3 admin-sidebar-wrapper">
+                    <div class="sidebar glass-card-l7 w-100">
+                        <div class="px-4 mb-5 pt-4 d-flex align-items-center gap-4">
+                            <div class="nav-avatar-wrapper">
+                                <img src="../profile.png" alt="Girma" class="navbar-avatar">
+                                <div class="avatar-ring"></div>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold fs-4 m-0">Girma<span class="text-primary">.</span></h4>
+                                <p class="text-muted extra-small uppercase tracking-widest m-0">Master Control</p>
+                            </div>
+                        </div>
+                        <nav class="admin-nav mt-5">
+                            <a href="#" class="nav-link active" onclick="showSection('projects-man')">
+                                <i class="fas fa-project-diagram me-3"></i> Projects
+                            </a>
+                            <a href="#" class="nav-link" onclick="showSection('messages-man')">
+                                <i class="fas fa-envelope me-3"></i> Messages
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="col-md-9 main-content">
+
+                    <!-- Stats Overview -->
+                    <div class="row g-4 mb-5 reveal">
+                        <div class="col-md-4">
+                            <div class="glass-card-l7 stats-card p-4 text-center">
+                                <i class="fas fa-layer-group text-primary fs-3 mb-3"></i>
+                                <h2 id="stat-projects" class="display-5 fw-bold text-primary mb-1">0</h2>
+                                <p class="text-muted small mb-0 uppercase tracking-widest">Active Showcases</p>
+                                <div class="mt-3 border-top border-secondary border-opacity-10 pt-2"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card-l7 stats-card p-4 text-center">
+                                <i class="fas fa-paper-plane text-purple fs-3 mb-3"></i>
+                                <h2 id="stat-messages" class="display-5 fw-bold text-purple mb-1">0</h2>
+                                <p class="text-muted small mb-0 uppercase tracking-widest">Inbound Connects</p>
+                                <div class="mt-3 border-top border-secondary border-opacity-10 pt-2"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card-l7 stats-card p-4 text-center">
+                                <i class="fas fa-broadcast-tower text-success fs-3 mb-3"></i>
+                                <h2 class="display-5 fw-bold text-success mb-1">Online</h2>
+                                <p class="text-muted small mb-0 uppercase tracking-widest">Core Engine Status</p>
+                                <div class="mt-3 border-top border-secondary border-opacity-10 pt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="projects-man-section" class="reveal active">
+                        <div class="d-flex justify-content-between align-items-center mb-5">
+                            <div>
+                                <h6 class="text-primary uppercase tracking-widest mb-1">Portfolio Inventory</h6>
+                                <h1 class="fs-2 fw-bold">Manage Engineering Feats</h1>
+                            </div>
+                            <button
+                                class="btn btn-primary btn-premium-l7 d-flex align-items-center px-4 py-3 fw-bold tracking-widest text-uppercase shadow-glow"
+                                data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                                <i class="fas fa-plus-circle me-2 fs-5"></i> Deploy New
+                            </button>
+                        </div>
+                        <div class="glass-card-l7 p-0 overflow-hidden border-opacity-25">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead class="bg-transparent">
+                                    <tr class="border-bottom border-light border-opacity-10">
+                                        <th class="py-4 ps-4 text-muted extra-small fw-bold uppercase tracking-widest">
+                                            Static Artifact</th>
+                                        <th class="py-4 text-muted extra-small fw-bold uppercase tracking-widest">Master
+                                            Identity</th>
+                                        <th class="py-4 text-muted extra-small fw-bold uppercase tracking-widest">Tech
+                                            Stack</th>
+                                        <th
+                                            class="py-4 pe-4 text-end text-muted extra-small fw-bold uppercase tracking-widest">
+                                            System Control</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-projects-list" class="border-0">
+                                    <!-- Loaded via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="messages-man-section" style="display: none;" class="reveal active">
+                        <div class="mb-5">
+                            <h6 class="text-purple uppercase tracking-widest mb-1">Communication Log</h6>
+                            <h1 class="fs-2 fw-bold">Recent Network Inbounds</h1>
+                        </div>
+                        <div id="admin-messages-list" class="row g-4">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div class="modal fade" id="addProjectModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card-l7 p-4 border-opacity-25 shadow-2xl">
+                <div class="modal-header border-0 pb-0 justify-content-center">
+                    <div class="text-center">
+                        <h6 class="text-primary uppercase tracking-widest mb-2">Inventory Update</h6>
+                        <h2 class="modal-title fw-bold fs-3">New <span class="text-primary">Artifact</span></h2>
+                    </div>
+                </div>
+                <div class="modal-body pt-5">
+                    <form id="addProjectForm">
+                        <div class="form-floating mb-4 position-relative">
+                            <input type="text" id="pTitle" class="form-control form-glass px-4"
+                                placeholder="Project Title" required>
+                            <label for="pTitle" class="text-muted small ms-2"><i
+                                    class="fas fa-heading text-primary me-2"></i>Project Title</label>
+                        </div>
+                        <div class="form-floating mb-4 position-relative">
+                            <textarea id="pDesc" class="form-control form-glass px-4 pt-4" style="height: 140px"
+                                placeholder="Description" required></textarea>
+                            <label for="pDesc" class="text-muted small ms-2"><i
+                                    class="fas fa-align-left text-primary me-2"></i>Technical Summary</label>
+                        </div>
+                        <div class="form-floating mb-4 position-relative">
+                            <input type="text" id="pTech" class="form-control form-glass px-4"
+                                placeholder="React, Node.js" required>
+                            <label for="pTech" class="text-muted small ms-2"><i
+                                    class="fas fa-code text-primary me-2"></i>Core Tech Stack (commas)</label>
+                        </div>
+                        <div class="form-floating mb-4 position-relative">
+                            <input type="url" id="pLink" class="form-control form-glass px-4"
+                                placeholder="Project Link">
+                            <label for="pLink" class="text-muted small ms-2"><i
+                                    class="fas fa-link text-primary me-2"></i>Deployment URL (Optional)</label>
+                        </div>
+                        <div class="form-floating mb-5 position-relative">
+                            <input type="text" id="pImg" class="form-control form-glass px-4" placeholder="Image URL">
+                            <label for="pImg" class="text-muted small ms-2"><i
+                                    class="fas fa-image text-primary me-2"></i>Project Identity Image (URL or
+                                path)</label>
+                        </div>
+                        <div class="px-2">
+                            <button type="submit"
+                                class="btn btn-primary btn-premium-l7 w-100 rounded-pill shadow-glow py-3 fw-bold tracking-widest text-uppercase">
+                                <i class="fas fa-rocket me-2 fs-5"></i> Commit to Inventory
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../script.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

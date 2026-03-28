@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girma Ashetu Asefa | Software Engineer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="overhaul.css">
+</head>
+
+<body class="bg-deep">
+    <!-- Premium Animated Background System -->
+    <div class="universe-background">
+        <div class="bg-nebula-deep"></div>
+        <div class="bg-stars-far"></div>
+        <div class="bg-nebula-mid"></div>
+        <div class="bg-stars-near"></div>
+        <div class="bg-data-streams"></div>
+        <div class="bg-geometric-grid"></div>
+        <div class="bg-holographic-mist"></div>
+        <div class="bg-mouse-glow" id="mouseGlow"></div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold d-flex align-items-center gap-4" href="index.html">
+                <div class="nav-avatar-wrapper">
+                    <img src="profile.png" alt="Girma" class="navbar-avatar">
+                    <div class="avatar-ring"></div>
+                </div>
+                <span class="brand-text">Girma<span class="text-primary">.</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fs-6 gap-lg-4">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-7 reveal">
+                    <div class="hero-badge mb-4">
+                        <span class="badge-icon"><i class="fas fa-bolt"></i></span>
+                        <span class="badge-text">Available for New Innovations</span>
+                    </div>
+                    <h1 class="hero-title mb-4">
+                        Girma Ashetu <span class="text-gradient">Asefa</span>
+                    </h1>
+                    <div class="typing-box mb-4">
+                        <h2 class="hero-subtitle" id="typing-hero-container">
+                            <span id="typing-hero" class="text-primary"></span><span class="cursor">|</span>
+                        </h2>
+                    </div>
+                    <p class="hero-description mb-5">
+                        Architecting next-generation digital ecosystems through high-performance engineering,
+                        AI integration, and scalable cloud solutions.
+                    </p>
+                    <div class="hero-actions d-flex flex-wrap gap-4">
+                        <a href="projects.html" class="btn-premium">
+                            <span class="btn-text">Explore Projects</span>
+                            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                        <a href="contact.html" class="btn-outline-premium">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 reveal">
+                    <div class="hero-visual">
+                        <div class="visual-container">
+                            <div class="glow-orb"></div>
+                            <div class="rotating-rings">
+                                <div class="orbit-path" style="inset: -30px; border-style: dashed; opacity: 0.1;"></div>
+                                <div class="orbit-path" style="inset: -70px; border-style: dotted; opacity: 0.05;">
+                                </div>
+                                <div class="ring ring-1"></div>
+                                <div class="ring ring-2"></div>
+                                <div class="ring ring-3"></div>
+                            </div>
+                            <div class="profile-mask">
+                                <div class="hud-overlay"></div>
+                                <div class="corner-brackets"></div>
+                                <img src="profile.png" alt="Girma" class="hero-avatar">
+                            </div>
+                            <!-- Floating Tech Badges -->
+                            <div class="tech-float float-1 glass-pane">
+                                <i class="fas fa-brain text-accent"></i>
+                            </div>
+                            <div class="tech-float float-2 glass-pane">
+                                <i class="fas fa-code text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span class="scroll-text">Scroll to Explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- Professional Statistics -->
+    <section class="py-10">
+        <div class="container">
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane glass-pane-hover p-5 h-100 bento-item">
+                        <div class="stat-icon mb-3"><i class="fas fa-project-diagram text-primary fs-2"></i></div>
+                        <h2 class="display-4 fw-bold text-white mb-0 counter" data-target="4">0</h2>
+                        <p class="text-muted small uppercase mt-2 tracking-widest fw-bold">Major Projects</p>
+                        <div class="stat-accent bg-primary"></div>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane glass-pane-hover p-5 h-100 bento-item">
+                        <div class="stat-icon mb-3"><i class="fas fa-tools text-secondary fs-2"></i></div>
+                        <h2 class="display-4 fw-bold text-white mb-0 counter" data-target="10">0</h2>
+                        <p class="text-muted small uppercase mt-2 tracking-widest fw-bold">Tech Mastered</p>
+                        <div class="stat-accent bg-secondary"></div>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane glass-pane-hover p-5 h-100 bento-item">
+                        <div class="stat-icon mb-3"><i class="fas fa-fire text-accent fs-2"></i></div>
+                        <div class="d-flex align-items-center justify-content-center">
+                            <h2 class="display-4 fw-bold text-white mb-0 counter" data-target="90">0</h2>
+                            <span class="text-accent fw-bold fs-3 ms-1">%</span>
+                        </div>
+                        <p class="text-muted small uppercase mt-2 tracking-widest fw-bold">Commitment</p>
+                        <div class="stat-accent bg-accent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Services -->
+    <section class="py-10">
+        <div class="container py-5 text-center">
+            <div class="reveal-up mb-5">
+                <h2 class="display-5 fw-bold mb-3">Professional <span class="text-primary">Services</span></h2>
+                <p class="text-muted max-w-2xl mx-auto">High-impact engineering solutions for the modern digital
+                    landscape,
+                    leveraging state-of-the-art technologies and architectural patterns.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 reveal-up">
+                    <div class="glass-pane p-5 h-100 bento-item">
+                        <div class="service-icon mb-4"><i class="fas fa-microchip text-primary display-4"></i></div>
+                        <h4 class="fw-bold mb-3">AI Integration</h4>
+                        <p class="text-muted small">Deploying advanced neural networks and predictive models into
+                            existing business ecosystems for maximum intelligence.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal-up">
+                    <div class="glass-pane p-5 h-100 bento-item">
+                        <div class="service-icon mb-4"><i class="fas fa-code text-secondary display-4"></i></div>
+                        <h4 class="fw-bold mb-3">Full-Stack Architecture</h4>
+                        <p class="text-muted small">Building scalable, resilient backend infrastructures with
+                            high-performance, reactive frontend interfaces.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal-up">
+                    <div class="glass-pane p-5 h-100 bento-item">
+                        <div class="service-icon mb-4"><i class="fas fa-shield-halved text-accent display-4"></i></div>
+                        <h4 class="fw-bold mb-3">Secure Systems</h4>
+                        <p class="text-muted small">Engineering multi-layer security protocols and cryptographic
+                            verification
+                            platforms for robust data integrity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Innovation Spotlight -->
+    <section class="py-10">
+        <div class="container py-5">
+            <div class="glass-pane overflow-hidden reveal-up bento-item-large">
+                <div class="row g-0">
+                    <div class="col-lg-6 position-relative overflow-hidden">
+                        <img src="academic_verification.png" alt="Academic Verification Masterpiece"
+                            class="img-fluid h-100 object-fit-cover innovation-img">
+                        <div class="img-overlay-glow"></div>
+                    </div>
+                    <div class="col-lg-6 p-5 d-flex flex-column justify-content-center">
+                        <div class="premium-badge mb-3">Featured Innovation</div>
+                        <h2 class="display-6 fw-bold mb-4">Academic Certificate <span
+                                class="text-primary">Verification</span></h2>
+                        <p class="text-muted mb-4 fs-5">A state-of-the-art system leveraging AI to eliminate credential
+                            fraud. Built with a focus on cryptographic security and seamless administrative workflows.
+                        </p>
+                        <div class="d-flex gap-4 mt-2">
+                            <a href="projects.html" class="btn-premium">Case Study</a>
+                            <a href="projects.html" class="btn-outline-premium">View All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section class="py-10">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="display-5 fw-bold mb-3">Core <span class="text-primary">Competencies</span></h2>
+                <p class="text-muted">High-precision skill weights in engineering and design.</p>
+            </div>
+            <div class="glass-pane p-5 reveal">
+                <div class="row g-5">
+                    <div class="col-md-6">
+                        <div class="skill-item mb-5">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fw-bold text-white fs-5">Full Stack Engineering</span>
+                                <span class="text-primary fw-bold">95%</span>
+                            </div>
+                            <div class="premium-progress">
+                                <div class="progress-fill bg-primary" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-5">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fw-bold text-white fs-5">AI & Machine Learning</span>
+                                <span class="text-secondary fw-bold">90%</span>
+                            </div>
+                            <div class="premium-progress">
+                                <div class="progress-fill bg-secondary" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="skill-item mb-5">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fw-bold text-white fs-5">Database Architecture</span>
+                                <span class="text-info fw-bold">85%</span>
+                            </div>
+                            <div class="premium-progress">
+                                <div class="progress-fill bg-info" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-5">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="fw-bold text-white fs-5">UI/UX Craftsmanship</span>
+                                <span class="text-accent fw-bold">88%</span>
+                            </div>
+                            <div class="premium-progress">
+                                <div class="progress-fill bg-accent" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 reveal">
+        <div class="container px-4">
+            <div class="cta-cinematic glass-card-l7 text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to build something <span
+                        class="text-primary">extraordinary</span>?</h2>
+                <p class="lead text-muted mb-5">Let's turn your ideas into high-performance digital reality.</p>
+                <a href="contact.html" class="btn btn-premium-l7 btn-lg rounded-pill px-5">Start a Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Influences -->
+    <section class="py-10">
+        <div class="container py-5 text-center">
+            <div class="reveal-up mb-5">
+                <h6 class="text-primary uppercase tracking-widest mb-3" style="letter-spacing: 4px;">Guided by
+                    Excellence</h6>
+                <h4 class="fw-bold mb-5">Global Mentors & Influences</h4>
+                <div class="d-flex flex-wrap justify-content-center gap-4 align-items-center mt-5">
+                    <div class="mentor-chip glass-pane px-4 py-2">Programming with Mosh</div>
+                    <div class="mentor-chip glass-pane px-4 py-2">Bro Code Engineering</div>
+                    <div class="mentor-chip glass-pane px-4 py-2">Clean Code Principles</div>
+                    <div class="mentor-chip glass-pane px-4 py-2">AI Ethics Board</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium py-5 mt-5 glass-pane" style="border-radius: 40px 40px 0 0; border-bottom: none;">
+        <div class="container text-center position-relative">
+            <div class="footer-brand mb-2">Girma<span class="text-primary">.</span></div>
+            <p class="footer-tagline mb-4 text-dim">Full Stack Engineer & AI Specialist</p>
+            <div class="footer-divider mb-4"></div>
+            <div class="social-links-footer mb-4">
+                <a href="#" title="GitHub" class="glass-pane"><i class="fab fa-github"></i></a>
+                <a href="#" title="LinkedIn" class="glass-pane"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Twitter" class="glass-pane"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="Email" class="glass-pane"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copyright mb-2 text-muted">&copy; 2026 Girma Ashetu Asefa. Crafted with Excellence.</p>
+            <a href="admin.html" class="footer-admin-link opacity-25 hover-opacity-100 transition-normal">ADMIN
+                CONTROL</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

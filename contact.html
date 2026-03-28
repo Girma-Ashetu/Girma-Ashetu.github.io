@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Girma Ashetu Asefa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="overhaul.css">
+</head>
+<body class="bg-deep">
+    <!-- Premium Animated Background System -->
+    <div class="universe-background">
+        <div class="bg-nebula-deep"></div>
+        <div class="bg-stars-far"></div>
+        <div class="bg-nebula-mid"></div>
+        <div class="bg-stars-near"></div>
+        <div class="bg-data-streams"></div>
+        <div class="bg-geometric-grid"></div>
+        <div class="bg-holographic-mist"></div>
+        <div class="bg-mouse-glow" id="mouseGlow"></div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold d-flex align-items-center gap-3" href="index.html">
+                <div class="nav-avatar-wrapper">
+                    <img src="profile.png" alt="Girma" class="navbar-avatar">
+                    <div class="avatar-ring"></div>
+                </div>
+                <span class="brand-text">Girma<span class="text-primary">.</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fs-6 gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section-padding pt-5 mt-5 section-wipe">
+        <div class="container mt-4">
+            <div class="row g-5">
+                <div class="col-lg-5 mb-5 mb-lg-0 reveal-up">
+                    <div class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-4 uppercase tracking-widest fw-bold border border-primary border-opacity-25 w-fit">
+                        <i class="fas fa-paper-plane me-2"></i>Direct Connection
+                    </div>
+                    <h1 class="display-3 fw-bold mb-4">Get In <span class="text-primary">Touch</span></h1>
+                    <p class="text-white opacity-75 mb-5 lead">I'm always looking for new opportunities, collaborations, and technical challenges. Send me a message and I'll get back to you as soon as possible.</p>
+                    
+                    <div class="contact-methods mt-5">
+                        <div class="glass-pane p-4 mb-4 d-flex align-items-center bento-item reveal-up">
+                            <div class="icon-box-small me-4" style="color: var(--primary);">
+                                <i class="fas fa-envelope fs-3"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted small uppercase tracking-wider mb-1">Email Me</h6>
+                                <p class="text-white fw-bold mb-0">girma@example.com</p>
+                            </div>
+                        </div>
+                        <div class="glass-pane p-4 mb-4 d-flex align-items-center bento-item reveal-up">
+                            <div class="icon-box-small me-4" style="color: var(--accent);">
+                                <i class="fas fa-location-dot fs-3"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted small uppercase tracking-wider mb-1">Current Base</h6>
+                                <p class="text-white fw-bold mb-0">Jimma Institute of Tech, Ethiopia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal-up reveal-delayed-2">
+                    <div class="glass-pane p-5 bento-item">
+                        <form id="contactForm">
+                            <h4 class="fw-bold mb-4 text-white">Project Brief</h4>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control bg-transparent text-white border-glass" id="name" placeholder="Name" required>
+                                        <label for="name" class="text-muted">Full Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control bg-transparent text-white border-glass" id="email" placeholder="Email" required>
+                                        <label for="email" class="text-muted">Email Address</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-floating mb-4">
+                                <textarea class="form-control bg-transparent text-white border-glass" id="message" style="height: 180px" placeholder="Message" required></textarea>
+                                <label for="message" class="text-muted">How can I help you?</label>
+                            </div>
+                            <button type="submit" class="btn-premium w-100 justify-content-center">
+                                <i class="fas fa-rocket me-2"></i> Launch Transformation
+                            </button>
+                            <div id="formStatus" class="mt-4 text-center"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Connect Grid -->
+    <section class="py-5 bg-darker bg-opacity-20">
+        <div class="container py-5 text-center">
+            <h4 class="fw-bold text-white mb-5 reveal">Connect via Global Networks</h4>
+            <div class="row g-4 justify-content-center reveal">
+                 <div class="col-6 col-md-3">
+                     <a href="#" class="glass-pane p-4 d-block text-decoration-none bento-item">
+                         <i class="fab fa-github text-white fs-2 mb-3"></i>
+                         <h6 class="text-muted mb-0">GitHub</h6>
+                     </a>
+                 </div>
+                 <div class="col-6 col-md-3">
+                    <a href="#" class="glass-pane p-4 d-block text-decoration-none bento-item">
+                        <i class="fab fa-linkedin text-primary fs-2 mb-3"></i>
+                        <h6 class="text-muted mb-0">LinkedIn</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="#" class="glass-pane p-4 d-block text-decoration-none bento-item">
+                        <i class="fab fa-twitter text-info fs-2 mb-3"></i>
+                        <h6 class="text-muted mb-0">Twitter</h6>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="@Progirma35" class="glass-pane p-4 d-block text-decoration-none bento-item">
+                        <i class="fas fa-paper-plane text-accent fs-2 mb-3"></i>
+                        <h6 class="text-muted mb-0">Telegram</h6>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-premium py-5 mt-5 glass-pane" style="border-radius: 40px 40px 0 0; border-bottom: none;">
+        <div class="container text-center position-relative">
+            <div class="footer-brand mb-2">Girma<span class="text-primary">.</span></div>
+            <p class="footer-tagline mb-4 text-dim">Full Stack Engineer & AI Specialist</p>
+            <div class="footer-divider mb-4"></div>
+            <div class="social-links-footer mb-4">
+                <a href="#" title="GitHub" class="glass-pane"><i class="fab fa-github"></i></a>
+                <a href="#" title="LinkedIn" class="glass-pane"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Twitter" class="glass-pane"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="Email" class="glass-pane"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copyright mb-2 text-muted">&copy; 2026 Girma Ashetu Asefa. Crafted with Excellence.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

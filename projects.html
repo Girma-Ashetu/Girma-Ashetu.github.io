@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Girma Ashetu Asefa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="overhaul.css">
+</head>
+<body class="bg-deep">
+    <!-- Premium Animated Background System -->
+    <div class="universe-background">
+        <div class="bg-nebula-deep"></div>
+        <div class="bg-stars-far"></div>
+        <div class="bg-nebula-mid"></div>
+        <div class="bg-stars-near"></div>
+        <div class="bg-data-streams"></div>
+        <div class="bg-geometric-grid"></div>
+        <div class="bg-holographic-mist"></div>
+        <div class="bg-mouse-glow" id="mouseGlow"></div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold d-flex align-items-center gap-3" href="index.html">
+                <div class="nav-avatar-wrapper">
+                    <img src="profile.png" alt="Girma" class="navbar-avatar">
+                    <div class="avatar-ring"></div>
+                </div>
+                <span class="brand-text">Girma<span class="text-primary">.</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fs-6 gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Hero -->
+    <header class="section-padding mt-5 pt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 reveal">
+                    <div class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3 uppercase tracking-widest fw-bold border border-primary border-opacity-25">
+                        <i class="fas fa-code-merge me-2"></i>Engineering Showcase
+                    </div>
+                    <h1 class="display-3 fw-bold mb-4">Engineering <span class="text-primary">Masterpieces</span></h1>
+                    <p class="lead text-muted mb-5 w-lg-75">A curated portfolio of high-performance systems, AI implementations, and scalable web architectures. Each project is a testament to rigorous engineering standards.</p>
+                    
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <div class="glass-card px-3 py-2 rounded-pill border-opacity-10 d-flex align-items-center gap-2">
+                            <i class="fas fa-microchip text-primary"></i>
+                            <span class="text-white extra-small fw-bold uppercase">System Architect</span>
+                        </div>
+                        <div class="glass-card px-3 py-2 rounded-pill border-opacity-10 d-flex align-items-center gap-2">
+                            <i class="fas fa-brain text-purple"></i>
+                            <span class="text-white extra-small fw-bold uppercase">AI Engineer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Technical Mastery Section -->
+    <section class="py-10">
+        <div class="container py-2">
+            <div class="row g-4 reveal-up">
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane p-4 h-100 text-center bento-item">
+                        <div class="icon-box-small mx-auto mb-3" style="color: var(--primary);"><i class="fas fa-project-diagram"></i></div>
+                        <h6 class="text-white fw-bold mb-1">Architecture</h6>
+                        <p class="extra-small text-muted mb-0">Scalable Microservices</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane p-4 h-100 text-center bento-item">
+                        <div class="icon-box-small mx-auto mb-3" style="color: var(--secondary);"><i class="fas fa-bolt"></i></div>
+                        <h6 class="text-white fw-bold mb-1">Optimization</h6>
+                        <p class="extra-small text-muted mb-0">High-Velocity Logic</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane p-4 h-100 text-center bento-item">
+                        <div class="icon-box-small mx-auto mb-3" style="color: var(--info);"><i class="fas fa-shield-alt"></i></div>
+                        <h6 class="text-white fw-bold mb-1">Security</h6>
+                        <p class="extra-small text-muted mb-0">End-to-End Encryption</p>
+                    </div>
+                </div>
+                <div class="col-md-3 reveal-up">
+                    <div class="glass-pane p-4 h-100 text-center bento-item">
+                        <div class="icon-box-small mx-auto mb-3" style="color: var(--success);"><i class="fas fa-cloud"></i></div>
+                        <h6 class="text-white fw-bold mb-1">Deployment</h6>
+                        <p class="extra-small text-muted mb-0">Cloud-Native Stack</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Portfolio Grid -->
+    <section class="py-10 section-wipe">
+        <div class="container py-5">
+            <div id="projects-container" class="row g-4 reveal-up">
+                <!-- Project 1 -->
+                <div class="col-md-6 mb-5 reveal">
+                    <div class="glass-card-l7 h-100 overflow-hidden border-0 tilt-card d-flex flex-column" data-tilt>
+                        <div class="running-border"></div>
+                        <div class="project-card-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="academic_verification.png" alt="AI-Ready Academic Certificate Verification Web System" class="innovation-img" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div class="project-overlay-grid"></div>
+                            <div class="scanline"></div>
+                            <div class="project-overlay d-flex align-items-center justify-content-center">
+                                <div class="glass-icon-circle shadow-glow">
+                                    <i class="fas fa-shield-alt text-primary fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <h4 class="mb-3 text-white fw-bold">AI Academic Verification Core</h4>
+                            <p class="text-muted small mb-4" style="min-height: 80px; line-height: 1.6;">A highly secure, enterprise-grade platform leveraging AI and cryptographic signatures to instantly verify academic credentials.</p>
+                            <div class="mb-4 d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary bg-opacity-10 text-primary">React</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">Node.js</span>
+                            </div>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary btn-premium-l7 w-100 py-3 rounded-pill shadow-glow fw-bold fs-xs text-uppercase tracking-wider"><i class="fas fa-external-link-alt me-2"></i>View Prototype</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-6 mb-5 reveal">
+                    <div class="glass-card-l7 h-100 overflow-hidden border-0 tilt-card d-flex flex-column" data-tilt>
+                        <div class="running-border"></div>
+                        <div class="project-card-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="project_ai.png" alt="Ethiopian Graduate AI Job Recommendation Platform" style="width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: 0.5s transform;">
+                            <div class="project-overlay-grid"></div>
+                            <div class="scanline"></div>
+                            <div class="project-overlay d-flex align-items-center justify-content-center">
+                                <div class="icon-box-small" style="background: rgba(0, 210, 255, 0.2); backdrop-filter: blur(4px);">
+                                    <i class="fas fa-robot text-primary fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex-grow-1">
+                                <h4 class="fw-bold text-white mb-2">Graduate Job Recommendation</h4>
+                                <p class="text-muted small mb-3">A smart platform that matches Ethiopian graduates with job opportunities using AI-driven skill analysis and personalized recommendations.</p>
+                                <div class="tech-stack mb-4">
+                                    <span class="badge bg-accent bg-opacity-10 text-accent">Python</span>
+                                    <span class="badge bg-accent bg-opacity-10 text-accent">AI</span>
+                                    <span class="badge bg-accent bg-opacity-10 text-accent">Node.js</span>
+                                </div>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary btn-premium-l7 w-100 py-3 rounded-pill shadow-glow fw-bold fs-xs text-uppercase tracking-wider"><i class="fas fa-external-link-alt me-2"></i>View Prototype</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-6 mb-5 reveal">
+                    <div class="glass-card-l7 h-100 overflow-hidden border-0 tilt-card d-flex flex-column" data-tilt>
+                        <div class="running-border"></div>
+                        <div class="project-card-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="background.png" alt="Hospital Queue Prediction System" style="width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: 0.5s transform;">
+                            <div class="project-overlay-grid"></div>
+                            <div class="scanline"></div>
+                            <div class="project-overlay d-flex align-items-center justify-content-center">
+                                <div class="icon-box-small" style="background: rgba(0, 210, 255, 0.2); backdrop-filter: blur(4px);">
+                                    <i class="fas fa-hospital text-primary fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex-grow-1">
+                                <h4 class="fw-bold text-white mb-2">Hospital Queue Prediction</h4>
+                                <p class="text-muted small mb-3">An intelligent system designed to predict and manage patient wait times in hospitals, optimizing resource allocation.</p>
+                                <div class="tech-stack mb-4">
+                                    <span class="badge bg-info bg-opacity-10 text-info">Node.js</span>
+                                    <span class="badge bg-info bg-opacity-10 text-info">Data Science</span>
+                                    <span class="badge bg-info bg-opacity-10 text-info">MySQL</span>
+                                </div>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary btn-premium-l7 w-100 py-3 rounded-pill shadow-glow fw-bold fs-xs text-uppercase tracking-wider"><i class="fas fa-external-link-alt me-2"></i>View Prototype</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-6 mb-5 reveal">
+                    <div class="glass-card-l7 h-100 overflow-hidden border-0 tilt-card d-flex flex-column" data-tilt>
+                        <div class="running-border"></div>
+                        <div class="project-card-image" style="height: 200px; overflow: hidden; position: relative;">
+                            <img src="project_fintech.png" alt="SME Marketplace: Ethiopia" style="width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: 0.5s transform;">
+                            <div class="project-overlay-grid"></div>
+                            <div class="scanline"></div>
+                            <div class="project-overlay d-flex align-items-center justify-content-center">
+                                <div class="icon-box-small" style="background: rgba(0, 210, 255, 0.2); backdrop-filter: blur(4px);">
+                                    <i class="fas fa-store text-primary fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex-grow-1">
+                                <h4 class="fw-bold text-white mb-2">Academic Verification System</h4>
+                                <p class="text-muted small mb-3">A secure and automated system for verifying academic credentials using AI to prevent fraud and streamline administrative processes.</p>
+                                <div class="tech-stack mb-4">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary">Node.js</span>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary">AI</span>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary">MySQL</span>
+                                </div>
+                            <div class="mt-auto">
+                                <a href="#" class="btn btn-primary w-100 py-2 rounded-pill shadow-glow fw-bold uppercase tracking-wider fs-xs"><i class="fas fa-external-link-alt me-2"></i>View Prototype</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-premium py-5 mt-5 glass-pane" style="border-radius: 40px 40px 0 0; border-bottom: none;">
+        <div class="container text-center position-relative">
+            <div class="footer-brand mb-2">Girma<span class="text-primary">.</span></div>
+            <p class="footer-tagline mb-4 text-dim">Full Stack Engineer & AI Specialist</p>
+            <div class="footer-divider mb-4"></div>
+            <div class="social-links-footer mb-4">
+                <a href="#" title="GitHub" class="glass-pane"><i class="fab fa-github"></i></a>
+                <a href="#" title="LinkedIn" class="glass-pane"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="Twitter" class="glass-pane"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="Email" class="glass-pane"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="footer-copyright mb-2 text-muted">&copy; 2026 Girma Ashetu Asefa. Crafted with Excellence.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
